@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T11:35:32Z",
+  "generated_at": "2026-11-29T20:27:35Z",
   "proxy_count": 139,
   "us_count": 18,
   "upstreams": [
@@ -7,7 +7,7 @@
       "name": "老猫云",
       "nodes": [
         {
-          "name": "剩余流量：31.47 GB"
+          "name": "剩余流量：31.4 GB"
         },
         {
           "name": "推荐:美国-02(如果无法更新订阅，请重新获取)"
