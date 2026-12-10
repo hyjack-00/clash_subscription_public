@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T08:28:09Z",
+  "generated_at": "2026-12-10T14:24:06Z",
   "proxy_count": 140,
   "us_count": 19,
   "upstreams": [
@@ -199,7 +199,7 @@
           "name": "请更新客户端 ios-shadowrocket最新版本"
         }
       ],
-      "state": "fresh",
+      "state": "stale",
       "last_success_at": "2026-12-10T08:28:09Z"
     },
     {
@@ -345,7 +345,7 @@
         }
       ],
       "state": "fresh",
-      "last_success_at": "2026-12-10T08:28:09Z"
+      "last_success_at": "2026-12-10T14:24:06Z"
     },
     {
       "name": "BestVPN",
@@ -442,9 +442,9 @@
         }
       ],
       "state": "fresh",
-      "last_success_at": "2026-12-10T08:28:09Z"
+      "last_success_at": "2026-12-10T14:24:06Z"
     }
   ],
-  "summary": "更新成功：合并 3 个上游的 143 个节点，去重后保留 140 个，其中美国节点 19 个。",
-  "health": "fresh"
+  "summary": "部分更新：老猫云 暂时不可用，沿用上次节点（2026-12-10T08:28:09Z）。当前保留 140 个节点，其中美国节点 19 个。",
+  "health": "degraded"
 }
