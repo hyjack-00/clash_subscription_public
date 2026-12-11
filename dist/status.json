@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T14:24:06Z",
+  "generated_at": "2026-12-11T09:11:58Z",
   "proxy_count": 140,
   "us_count": 19,
   "upstreams": [
@@ -345,7 +345,7 @@
         }
       ],
       "state": "fresh",
-      "last_success_at": "2026-12-10T14:24:06Z"
+      "last_success_at": "2026-12-11T09:11:58Z"
     },
     {
       "name": "BestVPN",
@@ -442,7 +442,7 @@
         }
       ],
       "state": "fresh",
-      "last_success_at": "2026-12-10T14:24:06Z"
+      "last_success_at": "2026-12-11T09:11:58Z"
     }
   ],
   "summary": "部分更新：老猫云 暂时不可用，沿用上次节点（2026-12-10T08:28:09Z）。当前保留 140 个节点，其中美国节点 19 个。",
