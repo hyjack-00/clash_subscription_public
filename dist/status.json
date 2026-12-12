@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-11T12:51:54Z",
-  "proxy_count": 140,
+  "generated_at": "2026-12-12T03:53:54Z",
+  "proxy_count": 136,
   "us_count": 19,
   "upstreams": [
     {
       "name": "老猫云",
       "nodes": [
         {
-          "name": "剩余流量：28.21 GB"
+          "name": "香港-01(如果节点不可用)"
         },
         {
           "name": "香港-02(请官网重新获取订阅地址)"
@@ -185,22 +185,10 @@
         },
         {
           "name": "推荐:美国-10"
-        },
-        {
-          "name": "如果只显示当前节点"
-        },
-        {
-          "name": "请更新客户端 MAC-Clash Verge"
-        },
-        {
-          "name": "请更新客户端 Android-Clash Meta"
-        },
-        {
-          "name": "请更新客户端 ios-shadowrocket最新版本"
         }
       ],
-      "state": "stale",
-      "last_success_at": "2026-12-10T08:28:09Z"
+      "state": "static",
+      "last_success_at": null
     },
     {
       "name": "iKuuu",
@@ -345,7 +333,7 @@
         }
       ],
       "state": "fresh",
-      "last_success_at": "2026-12-11T12:51:54Z"
+      "last_success_at": "2026-12-12T03:53:54Z"
     },
     {
       "name": "BestVPN",
@@ -442,9 +430,9 @@
         }
       ],
       "state": "fresh",
-      "last_success_at": "2026-12-11T12:51:54Z"
+      "last_success_at": "2026-12-12T03:53:54Z"
     }
   ],
-  "summary": "部分更新：老猫云 暂时不可用，沿用上次节点（2026-12-10T08:28:09Z）。当前保留 140 个节点，其中美国节点 19 个。",
-  "health": "degraded"
+  "summary": "更新成功：合并 3 个上游的 136 个节点，去重后保留 136 个，其中美国节点 19 个。 本地静态源：老猫云。",
+  "health": "fresh"
 }
