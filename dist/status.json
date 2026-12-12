@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T03:56:28Z",
+  "generated_at": "2026-12-12T05:45:04Z",
   "proxy_count": 136,
   "us_count": 19,
   "upstreams": [
@@ -188,7 +188,7 @@
         }
       ],
       "state": "static",
-      "last_success_at": null
+      "last_success_at": "2026-12-12T03:50:00Z"
     },
     {
       "name": "iKuuu",
@@ -333,7 +333,7 @@
         }
       ],
       "state": "fresh",
-      "last_success_at": "2026-12-12T03:56:28Z"
+      "last_success_at": "2026-12-12T05:45:04Z"
     },
     {
       "name": "BestVPN",
@@ -430,9 +430,9 @@
         }
       ],
       "state": "fresh",
-      "last_success_at": "2026-12-12T03:56:28Z"
+      "last_success_at": "2026-12-12T05:45:04Z"
     }
   ],
-  "summary": "更新成功：合并 3 个上游的 136 个节点，去重后保留 136 个，其中美国节点 19 个。 本地静态源：老猫云。",
+  "summary": "更新成功：合并 3 个上游的 136 个节点，去重后保留 136 个，其中美国节点 19 个。 本地静态源：老猫云（捕获于 2026-12-12T03:50:00Z）。",
   "health": "fresh"
 }
