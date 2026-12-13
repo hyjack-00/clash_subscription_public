@@ -28,6 +28,24 @@ h2,h3{font-size:18px;letter-spacing:-.02em;margin:0}
 .stat-label{font-size:12px;color:#8996a8}
 .stat-value{font-size:14px;font-weight:650;margin-top:3px;overflow-wrap:anywhere}
 .summary{font-size:13px;color:#7c899b;margin:12px 0 0;line-height:1.55}
+.legend{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;font-size:12px;color:#5a6b82}
+.legend-item{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.legend-bar{display:inline-block;width:6px;height:14px;border-radius:2px;background:#16a34a}
+.legend-line{display:inline-block;width:16px;height:2.5px;border-radius:2px}
+.line-us{background:#3b82f6}
+.line-asia{background:#0d9488}
+.line-relay{background:#d97706}
+.flow-canvas-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;background:#fafcff;border:1px solid #ebf0f7;border-radius:9px;padding:10px 6px}
+.flow-svg{display:block;width:100%;min-width:760px;height:auto;user-select:none}
+.flow-svg .edge{fill:none;transition:opacity .16s,stroke-width .16s}
+.flow-svg .edge-us{stroke:#3b82f6;stroke-width:1.7;opacity:.52}
+.flow-svg .edge-asia{stroke:#0d9488;stroke-width:1.7;opacity:.52}
+.flow-svg .edge-relay{stroke:#d97706;stroke-width:2.4;opacity:.92}
+.flow-svg.dimmed .edge{opacity:.12}
+.flow-svg.dimmed .edge.hi{opacity:1;stroke-width:2.5}
+.flow-svg.dimmed .edge-relay.hi{stroke-width:3}
+.flow-svg .interactive{cursor:pointer}
+.flow-note{font-size:11px;color:#8a97a9;margin:9px 0 0;line-height:1.5}
 .probe-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;background:#f4f7fc;border:1px solid #e5ecf6;border-radius:8px;padding:10px 13px;margin-bottom:14px;font-size:12px;color:#4c5c74}
 .probe-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;min-width:0}
 .probe-item{display:inline-flex;align-items:center;gap:5px;min-width:0;overflow-wrap:anywhere}
@@ -87,7 +105,7 @@ pre{font:11px/1.65 ui-monospace,SFMono-Regular,monospace;white-space:pre-wrap;ov
     <div>
       <p class="eyebrow">SUBSCRIPTION OVERVIEW</p>
       <h1>订阅概览</h1>
-      <p class="subtitle">上游节点、测速延迟与更新状态</p>
+      <p class="subtitle">上游节点、分组拓扑、测速延迟与更新状态</p>
     </div>
     <div class="top-links">
       <a class="top-link" href="https://github.com/hyjack-00/clash_subscription_private/actions/workflows/speedtest-nodes.yml" target="_blank" rel="noopener noreferrer">⚡ 触发测速 ↗</a>
@@ -119,6 +137,25 @@ pre{font:11px/1.65 ui-monospace,SFMono-Regular,monospace;white-space:pre-wrap;ov
       </div>
     </div>
     <p class="summary" id="summary">更新完成后显示摘要。</p>
+  </section>
+
+  <section class="panel">
+    <div class="heading">
+      <div>
+        <h2>分组与映射流程图</h2>
+        <p class="subtitle">所有上游云的示例节点如何映射到地区测速组与中转组（悬停可高亮连线）</p>
+      </div>
+      <div class="legend">
+        <span class="legend-item"><span class="legend-bar"></span>可在「通用组」直接选中</span>
+        <span class="legend-item"><span class="legend-line line-us"></span>美国节点</span>
+        <span class="legend-item"><span class="legend-line line-asia"></span>亚洲节点</span>
+        <span class="legend-item"><span class="legend-line line-relay"></span>中转链路</span>
+      </div>
+    </div>
+    <div class="flow-canvas-wrap" id="topology-wrap">
+      <p class="empty" style="padding:12px">正在生成分组流程图…</p>
+    </div>
+    <p class="flow-note">每个上游大框内仅展示代表性节点（最多 2 个美国、2 个不同亚洲地区、1 个其他地区，附该类总数）。右侧带绿色竖条 <strong>▌</strong> 的卡片均可在 Clash 的「通用组」最上层直接选中；“其他地区”节点留在对应上游云后端组内手动选用。</p>
   </section>
 
   <section class="panel">
@@ -183,7 +220,7 @@ pre{font:11px/1.65 ui-monospace,SFMono-Regular,monospace;white-space:pre-wrap;ov
       <ul>
         <li>更换上游订阅：<a href="https://github.com/hyjack-00/clash_subscription_private/settings/secrets/actions">私有仓库 Secrets</a> 中更新 <code>UPSTREAM_SUB_URLS</code>，每行 <code>NAME LINK</code>（支持 <code>#</code> 注释行）；不要公开链接。</li>
         <li>添加自定义规则：<a href="https://github.com/hyjack-00/clash_subscription_private/blob/main/config/custom_rules.yaml">编辑 custom_rules.yaml</a>（最高优先级，提交后下次更新生效）。</li>
-        <li>修改 AI 分类与整理规则：<a href="https://github.com/hyjack-00/clash_subscription_private/blob/main/config/agent_prompt.md">编辑后台 Prompt</a>，提交后运行更新。</li>
+        <li>修改 AI 分类规则：<a href="https://github.com/hyjack-00/clash_subscription_private/blob/main/config/agent_prompt.md">编辑后台 Prompt</a>，提交后运行更新。</li>
         <li>立即刷新订阅：<a href="https://github.com/hyjack-00/clash_subscription_private/actions/workflows/update-subscription.yml">更新任务</a> → Run workflow（默认每 6 小时自动运行）。</li>
         <li>单独触发测速：<a href="https://github.com/hyjack-00/clash_subscription_private/actions/workflows/speedtest-nodes.yml">节点测速任务</a> → Run workflow（仅用 Mihomo 重测延迟并更新本页）。</li>
         <li>配置 Cloudflare：<a href="https://dash.cloudflare.com/">Cloudflare 控制台</a> · <a href="https://github.com/hyjack-00/clash_subscription_private/blob/main/worker/README.md">Worker 部署说明</a>。</li>
@@ -194,6 +231,7 @@ pre{font:11px/1.65 ui-monospace,SFMono-Regular,monospace;white-space:pre-wrap;ov
   <p class="footer">SUBSCRIPTION OVERVIEW · 数据来自最近一次成功更新与测速</p>
 </main>
 <script>
+const SVG_NS = 'http://www.w3.org/2000/svg';
 const byId = id => document.getElementById(id);
 const showTime = value => {
   if (!value) return '—';
@@ -215,6 +253,382 @@ const REGION_LABELS = {
 
 let latestStatus = null;
 let sortByDelay = false;
+
+function svgEl(tag, attrs = {}, text = null) {
+  const el = document.createElementNS(SVG_NS, tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
+  if (text !== null) el.textContent = text;
+  return el;
+}
+
+function clipLabel(text, maxUnits = 24) {
+  let out = '';
+  let units = 0;
+  for (const ch of String(text || '')) {
+    const w = ch.charCodeAt(0) > 255 ? 2 : 1;
+    if (units + w > maxUnits) return out.trimEnd() + '…';
+    out += ch;
+    units += w;
+  }
+  return out;
+}
+
+function asiaSubBucket(name) {
+  const s = String(name || '');
+  if (/香港|HK/i.test(s)) return 'hk';
+  if (/日本|东京|大阪|JP|Tokyo|Osaka/i.test(s)) return 'jp';
+  if (/新加坡|狮城|SG|Singapore/i.test(s)) return 'sg';
+  if (/台湾|台北|TW|Taiwan/i.test(s)) return 'tw';
+  if (/韩国|首尔|KR|Korea|Seoul/i.test(s)) return 'kr';
+  return 'asia';
+}
+
+function pickCloudSamples(nodes) {
+  const us = [];
+  const asia = [];
+  const other = [];
+  for (const raw of nodes) {
+    const node = typeof raw === 'string' ? { name: raw, region: 'other' } : raw;
+    const region = node.region === 'hk' ? 'asia' : (node.region || 'other');
+    if (region === 'us') us.push(node);
+    else if (region === 'asia') asia.push(node);
+    else other.push(node);
+  }
+
+  const samples = [];
+  const usPicked = us.slice(0, 2);
+  usPicked.forEach((n, idx) => {
+    const more = idx === usPicked.length - 1 && us.length > usPicked.length ? us.length - usPicked.length : 0;
+    samples.push({ name: n.name, kind: 'us', badge: more ? `共 ${us.length}` : '美国' });
+  });
+
+  // Prefer 2 distinct Asian regions (e.g. HK + JP or TW + SG) for clearer illustration.
+  const asiaPicked = [];
+  const seenBuckets = new Set();
+  for (const n of asia) {
+    const b = asiaSubBucket(n.name);
+    if (!seenBuckets.has(b)) {
+      asiaPicked.push(n);
+      seenBuckets.add(b);
+      if (asiaPicked.length === 2) break;
+    }
+  }
+  if (asiaPicked.length < 2) {
+    for (const n of asia) {
+      if (!asiaPicked.includes(n)) {
+        asiaPicked.push(n);
+        if (asiaPicked.length === 2) break;
+      }
+    }
+  }
+  asiaPicked.forEach((n, idx) => {
+    const more = idx === asiaPicked.length - 1 && asia.length > asiaPicked.length ? asia.length - asiaPicked.length : 0;
+    samples.push({ name: n.name, kind: 'asia', badge: more ? `共 ${asia.length}` : '亚洲' });
+  });
+
+  if (other.length > 0) {
+    samples.push({ name: other[0].name, kind: 'other', badge: other.length > 1 ? `其他 共 ${other.length}` : '其他' });
+  }
+  return { samples, counts: { us: us.length, asia: asia.length, other: other.length } };
+}
+
+function renderTopology(status) {
+  const wrap = byId('topology-wrap');
+  wrap.replaceChildren();
+  const upstreams = (status && status.upstreams) || [];
+  if (!upstreams.length) {
+    wrap.append(Object.assign(document.createElement('p'), { className: 'empty', textContent: '暂无上游数据。' }));
+    return;
+  }
+
+  const W = 1040;
+  const CLOUD_X = 20;
+  const CLOUD_W = 350;
+  const MID_X = 490;
+  const MID_W = 220;
+  const RIGHT_X = 805;
+  const RIGHT_W = 215;
+  const BAR_W = 7;
+  const TOP_Y = 44;
+  const ROW_H = 29;
+  const ROW_GAP = 6;
+  const CLOUD_HEADER_H = 38;
+  const CLOUD_PAD_BOTTOM = 12;
+  const CLOUD_GAP = 16;
+
+  // Compute cloud box layouts dynamically from live status.json.
+  let curY = TOP_Y;
+  const cloudBoxes = upstreams.map((u, idx) => {
+    const { samples, counts } = pickCloudSamples(u.nodes || []);
+    const rows = samples.length || 1;
+    const h = CLOUD_HEADER_H + rows * ROW_H + Math.max(0, rows - 1) * ROW_GAP + CLOUD_PAD_BOTTOM;
+    const box = {
+      id: `cloud-${idx}`,
+      name: u.name,
+      total: (u.nodes || []).length,
+      state: u.state,
+      samples,
+      counts,
+      x: CLOUD_X,
+      y: curY,
+      w: CLOUD_W,
+      h,
+    };
+    curY += h + CLOUD_GAP;
+    return box;
+  });
+
+  const leftBottom = Math.max(curY - CLOUD_GAP, TOP_Y + 230);
+  const totalH = leftBottom + 24;
+  const GROUP_H = 88;
+  const midCenter = TOP_Y + (leftBottom - TOP_Y) / 2;
+  const usBox = { x: MID_X, y: Math.max(TOP_Y + 12, Math.round(midCenter - GROUP_H - 22)), w: MID_W, h: GROUP_H };
+  const asiaBox = { x: MID_X, y: Math.min(leftBottom - GROUP_H - 12, Math.round(midCenter + 22)), w: MID_W, h: GROUP_H };
+  const relayBox = { x: RIGHT_X, y: usBox.y, w: RIGHT_W, h: GROUP_H };
+
+  const svg = svgEl('svg', {
+    class: 'flow-svg',
+    viewBox: `0 0 ${W} ${totalH}`,
+    role: 'img',
+    'aria-label': '上游云节点到地区测速组与静态中转组的映射流程图',
+  });
+
+  // Arrowhead markers + shadow filter.
+  const defs = svgEl('defs');
+  const addMarker = (id, color) => {
+    const m = svgEl('marker', { id, viewBox: '0 0 10 10', refX: '8.5', refY: '5', markerWidth: '6', markerHeight: '6', orient: 'auto-start-reverse' });
+    m.append(svgEl('path', { d: 'M 0 1.5 L 9 5 L 0 8.5 z', fill: color }));
+    defs.append(m);
+  };
+  addMarker('arr-us', '#3b82f6');
+  addMarker('arr-asia', '#0d9488');
+  addMarker('arr-relay', '#d97706');
+  svg.append(defs);
+
+  // Column headers.
+  const colTitles = [
+    [CLOUD_X, '① 上游云（各来源后端组）'],
+    [MID_X, '② 地区自动测速组'],
+    [RIGHT_X, '③ 静态中转组'],
+  ];
+  for (const [cx, label] of colTitles) {
+    svg.append(svgEl('text', { x: cx, y: 24, fill: '#7f8ea3', 'font-size': 12, 'font-weight': 650 }, label));
+  }
+
+  const edgesLayer = svgEl('g');
+  const cardsLayer = svgEl('g');
+  svg.append(edgesLayer, cardsLayer);
+
+  const usEndpoints = [];
+  const asiaEndpoints = [];
+
+  // Helper to attach right-edge selectable bar (green vertical bar).
+  function appendSelectableBar(parent, x, y, h, titleText) {
+    const bar = svgEl('rect', {
+      x: x - BAR_W,
+      y: y + 1,
+      width: BAR_W,
+      height: h - 2,
+      rx: 3,
+      fill: '#16a34a',
+    });
+    bar.append(svgEl('title', {}, titleText));
+    parent.append(bar);
+  }
+
+  // Draw cloud boxes & sample nodes.
+  for (const box of cloudBoxes) {
+    const g = svgEl('g', { class: 'interactive', 'data-focus': box.id });
+    g.append(svgEl('rect', {
+      x: box.x, y: box.y, width: box.w, height: box.h, rx: 10,
+      fill: '#ffffff', stroke: '#d9e3f0', 'stroke-width': 1.2,
+    }));
+    appendSelectableBar(g, box.x + box.w, box.y, box.h, `${box.name}（后端组）：可在「通用组」中直接选中`);
+
+    // Cloud title row.
+    g.append(svgEl('text', {
+      x: box.x + 14, y: box.y + 24, fill: '#1f2d44', 'font-size': 14, 'font-weight': 700,
+    }, clipLabel(box.name, 20)));
+    g.append(svgEl('text', {
+      x: box.x + box.w - BAR_W - 10, y: box.y + 23, fill: '#7c8ca2', 'font-size': 11, 'font-weight': 600, 'text-anchor': 'end',
+    }, `${box.total} 节点 · 可直选`));
+
+    if (!box.samples.length) {
+      g.append(svgEl('text', {
+        x: box.x + 14, y: box.y + CLOUD_HEADER_H + 18, fill: '#94a3b8', 'font-size': 12,
+      }, '暂无可用节点'));
+    } else {
+      const styles = {
+        us: { fill: '#eef5ff', stroke: '#c4dafc', badgeFill: '#dbeafe', badgeText: '#1d4ed8', dot: '#3b82f6' },
+        asia: { fill: '#ebf8f5', stroke: '#b7e4d8', badgeFill: '#d1fae5', badgeText: '#0f766e', dot: '#0d9488' },
+        other: { fill: '#f4f6f9', stroke: '#e1e7ef', badgeFill: '#e8edf4', badgeText: '#5b6c84', dot: null },
+      };
+      box.samples.forEach((sample, rowIdx) => {
+        const rx = box.x + 12;
+        const ry = box.y + CLOUD_HEADER_H + rowIdx * (ROW_H + ROW_GAP);
+        const rw = box.w - BAR_W - 24;
+        const st = styles[sample.kind];
+        const rowG = svgEl('g');
+        rowG.append(svgEl('title', {}, sample.name));
+        rowG.append(svgEl('rect', {
+          x: rx, y: ry, width: rw, height: ROW_H, rx: 6,
+          fill: st.fill, stroke: st.stroke, 'stroke-width': 1,
+        }));
+        rowG.append(svgEl('text', {
+          x: rx + 10, y: ry + 19, fill: '#27364f', 'font-size': 12, 'font-weight': 550,
+        }, clipLabel(sample.name, 24)));
+
+        // Right pill inside sample row.
+        const pillW = sample.badge.length > 4 ? 72 : (sample.badge.length > 2 ? 52 : 40);
+        const pillX = rx + rw - pillW - 8;
+        rowG.append(svgEl('rect', {
+          x: pillX, y: ry + 5, width: pillW, height: 19, rx: 4, fill: st.badgeFill,
+        }));
+        rowG.append(svgEl('text', {
+          x: pillX + pillW / 2, y: ry + 18, fill: st.badgeText, 'font-size': 10, 'font-weight': 650, 'text-anchor': 'middle',
+        }, sample.badge));
+
+        const portY = ry + ROW_H / 2;
+        if (st.dot) {
+          rowG.append(svgEl('circle', { cx: box.x + box.w + 1, cy: portY, r: 3.3, fill: st.dot, stroke: '#fff', 'stroke-width': 1.2 }));
+          const entry = { cloudId: box.id, x1: box.x + box.w + 4, y1: portY };
+          if (sample.kind === 'us') usEndpoints.push(entry);
+          if (sample.kind === 'asia') asiaEndpoints.push(entry);
+        }
+        g.append(rowG);
+      });
+    }
+    cardsLayer.append(g);
+  }
+
+  // Draw group card helper (Middle + Right).
+  function drawGroupCard(box, opts) {
+    const g = svgEl('g', { class: 'interactive', 'data-focus': opts.focusId });
+    g.append(svgEl('rect', {
+      x: box.x, y: box.y, width: box.w, height: box.h, rx: 10,
+      fill: opts.bg, stroke: opts.border, 'stroke-width': 1.5,
+    }));
+    appendSelectableBar(g, box.x + box.w, box.y, box.h, `${opts.title}：可在「通用组」最上层直接选中`);
+    g.append(svgEl('text', {
+      x: box.x + 15, y: box.y + 30, fill: '#1b2940', 'font-size': 15, 'font-weight': 750,
+    }, opts.title));
+    g.append(svgEl('text', {
+      x: box.x + 15, y: box.y + 52, fill: '#576880', 'font-size': 12,
+    }, opts.sub));
+    g.append(svgEl('rect', {
+      x: box.x + 15, y: box.y + 62, width: opts.tagW || 86, height: 18, rx: 4, fill: opts.tagBg,
+    }));
+    g.append(svgEl('text', {
+      x: box.x + 15 + (opts.tagW || 86) / 2, y: box.y + 74, fill: opts.tagColor, 'font-size': 10, 'font-weight': 650, 'text-anchor': 'middle',
+    }, opts.tag));
+    cardsLayer.append(g);
+  }
+
+  const usCount = typeof status.us_count === 'number' ? status.us_count : 0;
+  const asiaCount = typeof status.asia_count === 'number' ? status.asia_count : 0;
+
+  drawGroupCard(usBox, {
+    focusId: 'us',
+    title: '🇺🇸 美国',
+    sub: `url-test 自动测速 · ${usCount} 节点`,
+    tag: '通用组可直选',
+    tagW: 78,
+    bg: '#f5f9ff',
+    border: '#93c5fd',
+    tagBg: '#dbeafe',
+    tagColor: '#1d4ed8',
+  });
+
+  drawGroupCard(asiaBox, {
+    focusId: 'asia',
+    title: '亚洲',
+    sub: `港/日/新/台/韩 · ${asiaCount} 节点`,
+    tag: '通用组可直选',
+    tagW: 78,
+    bg: '#f2fbf9',
+    border: '#7dd3c7',
+    tagBg: '#d1fae5',
+    tagColor: '#0f766e',
+  });
+
+  drawGroupCard(relayBox, {
+    focusId: 'relay',
+    title: '美国静态中转',
+    sub: '🇺🇸美国节点 → 静态出口',
+    tag: '通用组可直选',
+    tagW: 78,
+    bg: '#fffaf0',
+    border: '#f6bd60',
+    tagBg: '#fef3c7',
+    tagColor: '#b45309',
+  });
+
+  // Connect sample nodes -> US & Asia groups with evenly distributed target ports.
+  function connectToGroup(endpoints, targetBox, kind, markerId) {
+    const n = endpoints.length;
+    endpoints.forEach((ep, i) => {
+      const spread = targetBox.h - 28;
+      const y2 = n === 1 ? targetBox.y + targetBox.h / 2 : targetBox.y + 14 + (spread * i) / (n - 1);
+      const x2 = targetBox.x - 4;
+      const dx = Math.max(46, (x2 - ep.x1) * 0.48);
+      const d = `M ${ep.x1} ${ep.y1} C ${ep.x1 + dx} ${ep.y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`;
+      edgesLayer.append(svgEl('path', {
+        d,
+        class: `edge edge-${kind}`,
+        'marker-end': `url(#${markerId})`,
+        'data-cloud': ep.cloudId,
+        'data-target': kind,
+      }));
+    });
+  }
+
+  connectToGroup(usEndpoints, usBox, 'us', 'arr-us');
+  connectToGroup(asiaEndpoints, asiaBox, 'asia', 'arr-asia');
+
+  // Connect US group -> Static Relay group.
+  const ry = usBox.y + usBox.h / 2;
+  const rx1 = usBox.x + usBox.w + 3;
+  const rx2 = relayBox.x - 5;
+  edgesLayer.append(svgEl('path', {
+    d: `M ${rx1} ${ry} L ${rx2} ${ry}`,
+    class: 'edge edge-relay',
+    'marker-end': 'url(#arr-relay)',
+    'data-target': 'relay',
+    'data-from': 'us',
+  }));
+  const midLabelX = (rx1 + rx2) / 2;
+  edgesLayer.append(svgEl('rect', {
+    x: midLabelX - 30, y: ry - 22, width: 60, height: 16, rx: 4, fill: '#fffbeb', stroke: '#fcd34d', 'stroke-width': 0.8,
+  }));
+  edgesLayer.append(svgEl('text', {
+    x: midLabelX, y: ry - 11, fill: '#b45309', 'font-size': 10, 'font-weight': 650, 'text-anchor': 'middle',
+  }, '中转出口'));
+
+  // Hover focus interactions.
+  const allEdges = () => [...edgesLayer.querySelectorAll('.edge')];
+  const clearFocus = () => {
+    svg.classList.remove('dimmed');
+    allEdges().forEach(e => e.classList.remove('hi'));
+  };
+  const applyFocus = focusId => {
+    svg.classList.add('dimmed');
+    allEdges().forEach(e => {
+      const match =
+        (focusId.startsWith('cloud-') && e.getAttribute('data-cloud') === focusId) ||
+        (focusId === 'us' && (e.getAttribute('data-target') === 'us' || e.getAttribute('data-from') === 'us')) ||
+        (focusId === 'asia' && e.getAttribute('data-target') === 'asia') ||
+        (focusId === 'relay' && (e.getAttribute('data-target') === 'relay' || e.getAttribute('data-target') === 'us'));
+      e.classList.toggle('hi', match);
+    });
+  };
+  for (const el of cardsLayer.querySelectorAll('[data-focus]')) {
+    const id = el.getAttribute('data-focus');
+    el.addEventListener('mouseenter', () => applyFocus(id));
+    el.addEventListener('mouseleave', clearFocus);
+  }
+
+  wrap.append(svg);
+}
 
 function delayInfo(node, hasSpeedtest) {
   if (!hasSpeedtest || !('delay_ms' in node)) return { text: '—', cls: 'delay-timeout', rank: 999999 };
@@ -354,16 +768,18 @@ fetch('dist/status.json', { cache: 'no-store' })
       const urlEl = byId('probe-url');
       urlEl.textContent = st.test_url || 'https://www.gstatic.com/generate_204';
       urlEl.href = urlEl.textContent;
-      byId('probe-note').textContent = `超时阈值 ${st.timeout_ms || 5000} ms；延迟为测速服务器经由各节点访问统一测速网址的端到端毫秒数（与 Clash 闪电测速同机制）。海外服务器探测部分国内入口/IEPL 节点可能显示超时，实际延迟以本地客户端为准。`;
+      byId('probe-note').textContent = `超时阈值 ${st.timeout_ms || 3000} ms；延迟为测速服务器经由各节点访问统一测速网址的端到端毫秒数（与 Clash 闪电测速同机制）。海外服务器探测部分国内入口/IEPL 节点可能显示超时，实际延迟以本地客户端为准。`;
       byId('probe-bar').hidden = false;
     } else {
       byId('speed-stat').textContent = '暂未测速';
     }
+    renderTopology(x);
     renderUpstreams(x);
   })
   .catch(() => {
     byId('result-time').textContent = '暂无记录';
     byId('speed-stat').textContent = '暂未测速';
+    byId('topology-wrap').textContent = '暂无分组拓扑数据。';
     byId('upstreams').textContent = '尚无成功发布的节点数据。';
   });
 </script>
