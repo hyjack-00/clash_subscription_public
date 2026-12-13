@@ -261,13 +261,36 @@ function svgEl(tag, attrs = {}, text = null) {
   return el;
 }
 
+const DEFAULT_PROBE_URL = 'https://www.gstatic.com/generate_204';
+const GRAPHEME_SEGMENTER = typeof Intl !== 'undefined' && Intl.Segmenter ? new Intl.Segmenter('zh-CN', { granularity: 'grapheme' }) : null;
+
+function safeHttpUrl(raw, fallback = DEFAULT_PROBE_URL) {
+  try {
+    const u = new URL(String(raw ?? '').trim());
+    if (u.protocol === 'https:' || u.protocol === 'http:') return u.href;
+  } catch (_) {}
+  return fallback;
+}
+
+function safeInt(value, fallback = null) {
+  return typeof value === 'number' && Number.isFinite(value) && value >= 0 ? Math.round(value) : fallback;
+}
+
+function displayWidth(text) {
+  let units = 0;
+  for (const ch of String(text ?? '')) units += ch.charCodeAt(0) > 255 ? 2 : 1;
+  return units;
+}
+
 function clipLabel(text, maxUnits = 24) {
+  const s = String(text ?? '');
+  const parts = GRAPHEME_SEGMENTER ? Array.from(GRAPHEME_SEGMENTER.segment(s), x => x.segment) : Array.from(s);
   let out = '';
   let units = 0;
-  for (const ch of String(text || '')) {
-    const w = ch.charCodeAt(0) > 255 ? 2 : 1;
+  for (const seg of parts) {
+    const w = seg.codePointAt(0) > 255 ? 2 : 1;
     if (units + w > maxUnits) return out.trimEnd() + '…';
-    out += ch;
+    out += seg;
     units += w;
   }
   return out;
@@ -283,12 +306,17 @@ function asiaSubBucket(name) {
   return 'asia';
 }
 
-function pickCloudSamples(nodes) {
+function pickCloudSamples(rawNodes) {
+  const nodes = Array.isArray(rawNodes) ? rawNodes : [];
   const us = [];
   const asia = [];
   const other = [];
   for (const raw of nodes) {
-    const node = typeof raw === 'string' ? { name: raw, region: 'other' } : raw;
+    if (raw == null) continue;
+    const node = typeof raw === 'string'
+      ? { name: raw, region: 'other' }
+      : (typeof raw === 'object' ? { name: String(raw.name ?? ''), region: raw.region } : null);
+    if (!node || !node.name) continue;
     const region = node.region === 'hk' ? 'asia' : (node.region || 'other');
     if (region === 'us') us.push(node);
     else if (region === 'asia') asia.push(node);
@@ -335,7 +363,9 @@ function pickCloudSamples(nodes) {
 function renderTopology(status) {
   const wrap = byId('topology-wrap');
   wrap.replaceChildren();
-  const upstreams = (status && status.upstreams) || [];
+  const upstreams = status && Array.isArray(status.upstreams)
+    ? status.upstreams.filter(u => u && typeof u === 'object')
+    : [];
   if (!upstreams.length) {
     wrap.append(Object.assign(document.createElement('p'), { className: 'empty', textContent: '暂无上游数据。' }));
     return;
@@ -359,13 +389,14 @@ function renderTopology(status) {
   // Compute cloud box layouts dynamically from live status.json.
   let curY = TOP_Y;
   const cloudBoxes = upstreams.map((u, idx) => {
-    const { samples, counts } = pickCloudSamples(u.nodes || []);
+    const nodeList = Array.isArray(u.nodes) ? u.nodes : [];
+    const { samples, counts } = pickCloudSamples(nodeList);
     const rows = samples.length || 1;
     const h = CLOUD_HEADER_H + rows * ROW_H + Math.max(0, rows - 1) * ROW_GAP + CLOUD_PAD_BOTTOM;
     const box = {
       id: `cloud-${idx}`,
-      name: u.name,
-      total: (u.nodes || []).length,
+      name: String(u.name ?? `上游 ${idx + 1}`),
+      total: nodeList.length,
       state: u.state,
       samples,
       counts,
@@ -438,7 +469,7 @@ function renderTopology(status) {
 
   // Draw cloud boxes & sample nodes.
   for (const box of cloudBoxes) {
-    const g = svgEl('g', { class: 'interactive', 'data-focus': box.id });
+    const g = svgEl('g', { class: 'interactive', tabindex: '0', role: 'button', 'aria-label': `${box.name} 映射高亮`, 'data-focus': box.id });
     g.append(svgEl('rect', {
       x: box.x, y: box.y, width: box.w, height: box.h, rx: 10,
       fill: '#ffffff', stroke: '#d9e3f0', 'stroke-width': 1.2,
@@ -478,8 +509,8 @@ function renderTopology(status) {
           x: rx + 10, y: ry + 19, fill: '#27364f', 'font-size': 12, 'font-weight': 550,
         }, clipLabel(sample.name, 24)));
 
-        // Right pill inside sample row.
-        const pillW = sample.badge.length > 4 ? 72 : (sample.badge.length > 2 ? 52 : 40);
+        // Right pill inside sample row (sized by visual width, not UTF-16 length).
+        const pillW = Math.max(40, Math.min(88, Math.round(displayWidth(sample.badge) * 6.5) + 14));
         const pillX = rx + rw - pillW - 8;
         rowG.append(svgEl('rect', {
           x: pillX, y: ry + 5, width: pillW, height: 19, rx: 4, fill: st.badgeFill,
@@ -503,7 +534,7 @@ function renderTopology(status) {
 
   // Draw group card helper (Middle + Right).
   function drawGroupCard(box, opts) {
-    const g = svgEl('g', { class: 'interactive', 'data-focus': opts.focusId });
+    const g = svgEl('g', { class: 'interactive', tabindex: '0', role: 'button', 'aria-label': `${opts.title} 映射高亮`, 'data-focus': opts.focusId });
     g.append(svgEl('rect', {
       x: box.x, y: box.y, width: box.w, height: box.h, rx: 10,
       fill: opts.bg, stroke: opts.border, 'stroke-width': 1.5,
@@ -524,8 +555,8 @@ function renderTopology(status) {
     cardsLayer.append(g);
   }
 
-  const usCount = typeof status.us_count === 'number' ? status.us_count : 0;
-  const asiaCount = typeof status.asia_count === 'number' ? status.asia_count : 0;
+  const usCount = safeInt(status.us_count, 0);
+  const asiaCount = safeInt(status.asia_count, 0);
 
   drawGroupCard(usBox, {
     focusId: 'us',
@@ -604,15 +635,17 @@ function renderTopology(status) {
     x: midLabelX, y: ry - 11, fill: '#b45309', 'font-size': 10, 'font-weight': 650, 'text-anchor': 'middle',
   }, '中转出口'));
 
-  // Hover focus interactions.
-  const allEdges = () => [...edgesLayer.querySelectorAll('.edge')];
+  // Hover, keyboard focus, and tap interactions (cached edges array).
+  const edges = [...edgesLayer.querySelectorAll('.edge')];
+  let pinnedFocus = null;
   const clearFocus = () => {
+    if (pinnedFocus) return;
     svg.classList.remove('dimmed');
-    allEdges().forEach(e => e.classList.remove('hi'));
+    edges.forEach(e => e.classList.remove('hi'));
   };
   const applyFocus = focusId => {
     svg.classList.add('dimmed');
-    allEdges().forEach(e => {
+    edges.forEach(e => {
       const match =
         (focusId.startsWith('cloud-') && e.getAttribute('data-cloud') === focusId) ||
         (focusId === 'us' && (e.getAttribute('data-target') === 'us' || e.getAttribute('data-from') === 'us')) ||
@@ -625,18 +658,26 @@ function renderTopology(status) {
     const id = el.getAttribute('data-focus');
     el.addEventListener('mouseenter', () => applyFocus(id));
     el.addEventListener('mouseleave', clearFocus);
+    el.addEventListener('focus', () => applyFocus(id));
+    el.addEventListener('blur', clearFocus);
+    el.addEventListener('click', () => {
+      pinnedFocus = pinnedFocus === id ? null : id;
+      if (pinnedFocus) applyFocus(pinnedFocus);
+      else clearFocus();
+    });
   }
 
   wrap.append(svg);
 }
 
 function delayInfo(node, hasSpeedtest) {
-  if (!hasSpeedtest || !('delay_ms' in node)) return { text: '—', cls: 'delay-timeout', rank: 999999 };
+  if (!hasSpeedtest || !node || !('delay_ms' in node)) return { text: '—', cls: 'delay-timeout', rank: 999999 };
   const ms = node.delay_ms;
-  if (typeof ms === 'number' && ms > 0) {
-    if (ms < 300) return { text: `${ms} ms`, cls: 'delay-fast', rank: ms };
-    if (ms < 800) return { text: `${ms} ms`, cls: 'delay-mid', rank: ms };
-    return { text: `${ms} ms`, cls: 'delay-slow', rank: ms };
+  if (typeof ms === 'number' && Number.isFinite(ms) && ms > 0 && ms <= 600000) {
+    const rounded = Math.round(ms);
+    if (rounded < 300) return { text: `${rounded} ms`, cls: 'delay-fast', rank: rounded };
+    if (rounded < 800) return { text: `${rounded} ms`, cls: 'delay-mid', rank: rounded };
+    return { text: `${rounded} ms`, cls: 'delay-slow', rank: rounded };
   }
   return { text: '超时', cls: 'delay-timeout', rank: 999998 };
 }
@@ -644,8 +685,11 @@ function delayInfo(node, hasSpeedtest) {
 function renderUpstreams(status) {
   const root = byId('upstreams');
   root.replaceChildren();
-  const hasSpeedtest = Boolean(status && status.speedtest && status.speedtest.tested_count > 0);
-  const upstreams = (status && status.upstreams) || [];
+  const testedCount = status && status.speedtest ? safeInt(status.speedtest.tested_count, 0) : 0;
+  const hasSpeedtest = testedCount > 0;
+  const upstreams = status && Array.isArray(status.upstreams)
+    ? status.upstreams.filter(u => u && typeof u === 'object')
+    : [];
   if (!upstreams.length) {
     const empty = document.createElement('p');
     empty.className = 'empty';
@@ -666,7 +710,7 @@ function renderUpstreams(status) {
     const titleWrap = document.createElement('div');
     titleWrap.className = 'source-title-wrap';
     const title = document.createElement('h3');
-    title.textContent = upstream.name;
+    title.textContent = String(upstream.name ?? '未命名上游');
     titleWrap.append(title);
 
     const [stateText, stateCls] = STATE_LABELS[upstream.state] || ['未知', 'state-unavailable'];
@@ -675,8 +719,12 @@ function renderUpstreams(status) {
     pill.textContent = stateText;
     titleWrap.append(pill);
 
-    const nodes = (upstream.nodes || []).map(item => (typeof item === 'string' ? { name: item } : item));
-    const reachable = nodes.filter(n => typeof n.delay_ms === 'number' && n.delay_ms > 0).length;
+    const rawNodes = Array.isArray(upstream.nodes) ? upstream.nodes : [];
+    const nodes = rawNodes
+      .filter(item => item != null)
+      .map(item => (typeof item === 'string' ? { name: item } : (typeof item === 'object' ? item : null)))
+      .filter(Boolean);
+    const reachable = nodes.filter(n => typeof n.delay_ms === 'number' && Number.isFinite(n.delay_ms) && n.delay_ms > 0).length;
     const count = document.createElement('span');
     count.className = 'source-count';
     count.textContent = hasSpeedtest ? `${reachable}/${nodes.length} 可用` : `${nodes.length} 个节点`;
@@ -695,10 +743,11 @@ function renderUpstreams(status) {
       const nodeCard = document.createElement('div');
       nodeCard.className = 'node';
 
+      const nodeName = String(data.name ?? '未命名节点');
       const name = document.createElement('div');
       name.className = 'node-name';
-      name.textContent = data.name;
-      name.title = data.name;
+      name.textContent = nodeName;
+      name.title = nodeName;
       nodeCard.append(name);
 
       const foot = document.createElement('div');
@@ -755,20 +804,27 @@ fetch('dist/status.json', { cache: 'no-store' })
   .then(x => {
     latestStatus = x;
     byId('result-time').textContent = showTime(x.generated_at);
-    const asiaCount = typeof x.asia_count === 'number' ? x.asia_count : '—';
-    byId('totals').textContent = `${x.proxy_count} / ${x.us_count} / ${asiaCount}`;
-    byId('summary').textContent = x.summary || '';
+    const proxyCount = safeInt(x.proxy_count, 0);
+    const usCount = safeInt(x.us_count, 0);
+    const asiaCount = safeInt(x.asia_count, null);
+    byId('totals').textContent = `${proxyCount} / ${usCount} / ${asiaCount === null ? '—' : asiaCount}`;
+    byId('summary').textContent = String(x.summary ?? '');
 
-    const st = x.speedtest;
-    if (st && st.tested_count > 0) {
-      const med = typeof st.median_delay_ms === 'number' ? ` · 中位 ${st.median_delay_ms} ms` : '';
-      byId('speed-stat').textContent = `${st.reachable_count} / ${st.tested_count}${med}`;
-      byId('probe-location').textContent = st.probe_location || 'GitHub Actions';
+    const st = x && typeof x.speedtest === 'object' ? x.speedtest : null;
+    const testedCount = st ? safeInt(st.tested_count, 0) : 0;
+    if (st && testedCount > 0) {
+      const reachableCount = Math.min(safeInt(st.reachable_count, 0), testedCount);
+      const medVal = safeInt(st.median_delay_ms, null);
+      const med = medVal !== null && medVal > 0 ? ` · 中位 ${medVal} ms` : '';
+      byId('speed-stat').textContent = `${reachableCount} / ${testedCount}${med}`;
+      byId('probe-location').textContent = String(st.probe_location || 'GitHub Actions');
       byId('probe-time').textContent = showTime(st.tested_at);
       const urlEl = byId('probe-url');
-      urlEl.textContent = st.test_url || 'https://www.gstatic.com/generate_204';
-      urlEl.href = urlEl.textContent;
-      byId('probe-note').textContent = `超时阈值 ${st.timeout_ms || 3000} ms；延迟为测速服务器经由各节点访问统一测速网址的端到端毫秒数（与 Clash 闪电测速同机制）。海外服务器探测部分国内入口/IEPL 节点可能显示超时，实际延迟以本地客户端为准。`;
+      const safeUrl = safeHttpUrl(st.test_url, DEFAULT_PROBE_URL);
+      urlEl.textContent = safeUrl;
+      urlEl.href = safeUrl;
+      const timeoutMs = safeInt(st.timeout_ms, 10000) || 10000;
+      byId('probe-note').textContent = `超时阈值 ${timeoutMs} ms；延迟为测速服务器经由各节点访问统一测速网址的端到端毫秒数（与 Clash 闪电测速同机制）。海外服务器探测部分国内入口/IEPL 节点可能显示超时，实际延迟以本地客户端为准。`;
       byId('probe-bar').hidden = false;
     } else {
       byId('speed-stat').textContent = '暂未测速';
