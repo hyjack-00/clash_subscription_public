@@ -354,7 +354,7 @@ fetch('dist/status.json', { cache: 'no-store' })
       const urlEl = byId('probe-url');
       urlEl.textContent = st.test_url || 'https://www.gstatic.com/generate_204';
       urlEl.href = urlEl.textContent;
-      byId('probe-note').textContent = `超时阈值 ${st.timeout_ms || 5000} ms；延迟为测速服务器经由各节点访问统一测速网址的端到端毫秒数（与 Clash 闪电测速同机制），仅供参考。`;
+      byId('probe-note').textContent = `超时阈值 ${st.timeout_ms || 5000} ms；延迟为测速服务器经由各节点访问统一测速网址的端到端毫秒数（与 Clash 闪电测速同机制）。海外服务器探测部分国内入口/IEPL 节点可能显示超时，实际延迟以本地客户端为准。`;
       byId('probe-bar').hidden = false;
     } else {
       byId('speed-stat').textContent = '暂未测速';

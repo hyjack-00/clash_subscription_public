@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-13T09:09:16Z",
+  "generated_at": "2026-12-13T09:12:39Z",
   "proxy_count": 136,
   "us_count": 19,
-  "asia_count": 99,
+  "asia_count": 97,
   "llm_cached": false,
   "upstreams": [
     {
@@ -11,302 +11,302 @@
         {
           "name": "香港-01(如果节点不可用)",
           "region": "asia",
-          "delay_ms": 879
+          "delay_ms": 798
         },
         {
           "name": "香港-02(请官网重新获取订阅地址)",
           "region": "asia",
-          "delay_ms": 878
+          "delay_ms": 810
         },
         {
           "name": "香港-03 最新域名 55laomao.com",
           "region": "asia",
-          "delay_ms": 877
+          "delay_ms": 815
         },
         {
           "name": "香港-04 最新域名 66laomao.com",
           "region": "asia",
-          "delay_ms": 872
+          "delay_ms": 774
         },
         {
           "name": "香港-05-地址发布页 老猫.com",
           "region": "asia",
-          "delay_ms": 880
+          "delay_ms": 817
         },
         {
           "name": "香港-06(默认订阅地址有效期10分钟)",
           "region": "asia",
-          "delay_ms": 876
+          "delay_ms": 812
         },
         {
           "name": "香港-07",
           "region": "asia",
-          "delay_ms": 885
+          "delay_ms": 811
         },
         {
           "name": "香港-08",
           "region": "asia",
-          "delay_ms": 869
+          "delay_ms": 813
         },
         {
           "name": "香港-09",
           "region": "asia",
-          "delay_ms": 869
+          "delay_ms": 799
         },
         {
           "name": "香港-10",
           "region": "asia",
-          "delay_ms": 869
+          "delay_ms": 788
         },
         {
           "name": "香港-11",
           "region": "asia",
-          "delay_ms": 899
+          "delay_ms": 788
         },
         {
           "name": "香港-12",
           "region": "asia",
-          "delay_ms": 876
+          "delay_ms": 810
         },
         {
           "name": "香港-13",
           "region": "asia",
-          "delay_ms": 716
+          "delay_ms": 726
         },
         {
           "name": "香港-14",
           "region": "asia",
-          "delay_ms": 723
+          "delay_ms": 732
         },
         {
           "name": "香港-15",
           "region": "asia",
-          "delay_ms": 716
+          "delay_ms": 718
         },
         {
           "name": "香港-16",
           "region": "asia",
-          "delay_ms": 724
+          "delay_ms": 720
         },
         {
           "name": "香港-17",
           "region": "asia",
-          "delay_ms": 723
+          "delay_ms": 737
         },
         {
           "name": "香港-18",
           "region": "asia",
-          "delay_ms": 724
+          "delay_ms": 798
         },
         {
           "name": "香港-19",
           "region": "asia",
-          "delay_ms": 718
+          "delay_ms": 711
         },
         {
           "name": "香港-20",
           "region": "asia",
-          "delay_ms": 723
+          "delay_ms": 724
         },
         {
           "name": "日本-01",
           "region": "asia",
-          "delay_ms": 897
+          "delay_ms": 1942
         },
         {
           "name": "日本-02",
           "region": "asia",
-          "delay_ms": 896
+          "delay_ms": 903
         },
         {
           "name": "日本-03",
           "region": "asia",
-          "delay_ms": 890
+          "delay_ms": 883
         },
         {
           "name": "日本-04",
           "region": "asia",
-          "delay_ms": 891
+          "delay_ms": 901
         },
         {
           "name": "日本-05",
           "region": "asia",
-          "delay_ms": 901
+          "delay_ms": 881
         },
         {
           "name": "日本-06",
           "region": "asia",
-          "delay_ms": 892
+          "delay_ms": 898
         },
         {
           "name": "日本-07",
           "region": "asia",
-          "delay_ms": 891
+          "delay_ms": 914
         },
         {
           "name": "日本-08",
           "region": "asia",
-          "delay_ms": 893
+          "delay_ms": 905
         },
         {
           "name": "日本-09",
           "region": "asia",
-          "delay_ms": 900
+          "delay_ms": 906
         },
         {
           "name": "日本-10",
           "region": "asia",
-          "delay_ms": 895
+          "delay_ms": 919
         },
         {
           "name": "新加坡-01",
           "region": "asia",
-          "delay_ms": 837
+          "delay_ms": 855
         },
         {
           "name": "新加坡-02",
           "region": "asia",
-          "delay_ms": 843
+          "delay_ms": 847
         },
         {
           "name": "新加坡-03",
           "region": "asia",
-          "delay_ms": 842
+          "delay_ms": 828
         },
         {
           "name": "新加坡-04",
           "region": "asia",
-          "delay_ms": 836
+          "delay_ms": 841
         },
         {
           "name": "新加坡-05",
           "region": "asia",
-          "delay_ms": 843
+          "delay_ms": 848
         },
         {
           "name": "新加坡-06",
           "region": "asia",
-          "delay_ms": 836
+          "delay_ms": 816
         },
         {
           "name": "新加坡-07",
           "region": "asia",
-          "delay_ms": 842
+          "delay_ms": 837
         },
         {
           "name": "新加坡-08",
           "region": "asia",
-          "delay_ms": 850
+          "delay_ms": 825
         },
         {
           "name": "新加坡-09",
           "region": "asia",
-          "delay_ms": 842
+          "delay_ms": 833
         },
         {
           "name": "新加坡-10",
           "region": "asia",
-          "delay_ms": 839
+          "delay_ms": 851
         },
         {
           "name": "台湾-01",
           "region": "asia",
-          "delay_ms": 994
+          "delay_ms": 780
         },
         {
           "name": "台湾-02",
           "region": "asia",
-          "delay_ms": 776
+          "delay_ms": 758
         },
         {
           "name": "台湾-03",
           "region": "asia",
-          "delay_ms": 769
+          "delay_ms": 780
         },
         {
           "name": "台湾-04",
           "region": "asia",
-          "delay_ms": 1026
+          "delay_ms": null
         },
         {
           "name": "台湾-05",
           "region": "asia",
-          "delay_ms": 776
+          "delay_ms": 783
         },
         {
           "name": "台湾-06",
           "region": "asia",
-          "delay_ms": 984
+          "delay_ms": 761
         },
         {
           "name": "台湾-07",
           "region": "asia",
-          "delay_ms": 770
+          "delay_ms": 792
         },
         {
           "name": "台湾-08",
           "region": "asia",
-          "delay_ms": 786
+          "delay_ms": 774
         },
         {
           "name": "台湾-09",
           "region": "asia",
-          "delay_ms": 776
+          "delay_ms": 768
         },
         {
           "name": "台湾-10",
           "region": "asia",
-          "delay_ms": 772
+          "delay_ms": 776
         },
         {
           "name": "推荐:美国-01(如果节点不可用)",
           "region": "us",
-          "delay_ms": 1459
+          "delay_ms": 1484
         },
         {
           "name": "推荐:美国-02(请官网重新获取订阅地址)",
           "region": "us",
-          "delay_ms": 1463
+          "delay_ms": 1442
         },
         {
           "name": "推荐:美国-03 最新域名 55laomao.com",
           "region": "us",
-          "delay_ms": 1483
+          "delay_ms": 1455
         },
         {
           "name": "推荐:美国-04 最新域名 66laomao.com",
           "region": "us",
-          "delay_ms": 1460
+          "delay_ms": 1486
         },
         {
           "name": "推荐:美国-05-地址发布页 老猫.com",
           "region": "us",
-          "delay_ms": 1463
+          "delay_ms": 1451
         },
         {
           "name": "推荐:美国-06(默认订阅地址有效期10分钟)",
           "region": "us",
-          "delay_ms": 1465
+          "delay_ms": 1471
         },
         {
           "name": "推荐:美国-07",
           "region": "us",
-          "delay_ms": 1466
+          "delay_ms": 1475
         },
         {
           "name": "推荐:美国-08",
           "region": "us",
-          "delay_ms": 1466
+          "delay_ms": 1457
         },
         {
           "name": "推荐:美国-09",
           "region": "us",
-          "delay_ms": 1465
+          "delay_ms": 1460
         },
         {
           "name": "推荐:美国-10",
           "region": "us",
-          "delay_ms": 1468
+          "delay_ms": 1443
         }
       ],
       "state": "static",
@@ -363,7 +363,7 @@
         {
           "name": "🇯🇵 日本Y05 | 下载专用 | x0.01",
           "region": "asia",
-          "delay_ms": 884
+          "delay_ms": 705
         },
         {
           "name": "🇭🇰 香港Y06 | x0.8",
@@ -373,7 +373,7 @@
         {
           "name": "🇯🇵 日本Y06 | 下载专用 | x0.01",
           "region": "asia",
-          "delay_ms": 567
+          "delay_ms": 652
         },
         {
           "name": "🇭🇰 香港Y07 | x0.8",
@@ -482,7 +482,7 @@
         },
         {
           "name": "🇮🇳 印度Y01",
-          "region": "asia",
+          "region": "other",
           "delay_ms": null
         },
         {
@@ -513,41 +513,41 @@
         {
           "name": "🇯🇵 免费-日本1-Ver.7",
           "region": "asia",
-          "delay_ms": 737
+          "delay_ms": null
         },
         {
           "name": "🇯🇵 免费-日本2-Ver.8",
           "region": "asia",
-          "delay_ms": 820
+          "delay_ms": 538
         },
         {
           "name": "🇯🇵 免费-日本3-Ver.7",
           "region": "asia",
-          "delay_ms": 693
+          "delay_ms": 805
         },
         {
           "name": "🇯🇵 免费-日本4-Ver.8",
           "region": "asia",
-          "delay_ms": 568
+          "delay_ms": 547
         },
         {
           "name": "🇯🇵 免费-日本5-Ver.9",
           "region": "asia",
-          "delay_ms": 552
+          "delay_ms": 561
         },
         {
           "name": "🇯🇵 免费-日本6-Ver.8",
           "region": "asia",
-          "delay_ms": 694
+          "delay_ms": 739
         },
         {
           "name": "🇯🇵 免费-日本7-Ver.2",
           "region": "asia",
-          "delay_ms": 554
+          "delay_ms": 610
         }
       ],
       "state": "fresh",
-      "last_success_at": "2026-12-13T09:09:16Z"
+      "last_success_at": "2026-12-13T09:12:39Z"
     },
     {
       "name": "BestVPN",
@@ -659,7 +659,7 @@
         },
         {
           "name": "🇦🇷25马来西亚-联通/移动(hy2)",
-          "region": "asia",
+          "region": "other",
           "delay_ms": null
         },
         {
@@ -704,18 +704,18 @@
         }
       ],
       "state": "fresh",
-      "last_success_at": "2026-12-13T09:09:16Z"
+      "last_success_at": "2026-12-13T09:12:39Z"
     }
   ],
   "speedtest": {
-    "tested_at": "2026-12-13T09:10:20Z",
+    "tested_at": "2026-12-13T09:12:46Z",
     "test_url": "https://www.gstatic.com/generate_204",
     "timeout_ms": 5000,
-    "probe_location": "GitHub Actions · Des Moines, Iowa, US",
+    "probe_location": "GitHub Actions · San Antonio, Texas, US",
     "tested_count": 136,
-    "reachable_count": 69,
-    "median_delay_ms": 869
+    "reachable_count": 67,
+    "median_delay_ms": 812
   },
-  "summary": "更新成功：合并 3 个上游的 136 个节点，去重后保留 136 个，其中美国 19 个、亚洲 99 个。 本地静态源：老猫云（捕获于 2026-12-12T03:50:00Z）。 测速可用 69/136，中位延迟 869 ms。",
+  "summary": "更新成功：合并 3 个上游的 136 个节点，去重后保留 136 个，其中美国 19 个、亚洲 97 个。 本地静态源：老猫云（捕获于 2026-12-12T03:50:00Z）。 测速可用 67/136，中位延迟 812 ms。",
   "health": "fresh"
 }
